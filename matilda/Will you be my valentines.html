@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Matilda</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f7f5f2;
+      --primary: #2f2f2f;
+      --accent: #c59bcf;
+      --soft: #ffffff;
+      --muted: #e6e6e6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--primary);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      padding: 32px 24px;
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    h1, h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    h1 { font-size: 2.1rem; }
+    h2 { font-size: 1.6rem; }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      padding: 12px 30px;
+      border-radius: 30px;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      background: var(--accent);
+      color: white;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .btn.no {
+      background: var(--muted);
+      color: var(--primary);
+      position: relative;
+    }
+
+    .hidden { display: none; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin: 20px 0 10px;
+    }
+
+    .card {
+      background: var(--soft);
+      padding: 20px;
+      border-radius: 18px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+      animation: fadeUp 0.8s ease;
+    }
+
+    .choices {
+      position: relative;
+      height: auto;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    footer {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      opacity: 0.6;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.45rem; }
+      p  { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Screen 0 -->
+  <div class="screen" id="screen-0">
+    <h1>Hi Matilda Wambui,</h1>
+    <p>
+      I don’t usually build websites for everyone.<br>
+      I built this one for <em>you</em>.
+    </p>
+    <button class="btn" onclick="next()">Next</button>
+  </div>
+
+  <!-- Screen 1 -->
+  <div class="screen hidden" id="screen-1">
+    <h2>How We Met</h2>
+    <p>
+      We met in a library.<br>
+     I didn’t know it then,<br>
+        but that meeting stayed with me.
+    </p>
+    <button class="btn" onclick="next()">Next</button>
+  </div>
+
+  <!-- Screen 2 -->
+  <div class="screen hidden" id="screen-2">
+    <p>
+      It started with your eyes.<br><br>
+      Then your smile.<br><br>
+      And before I realized it,<br>
+      I was hoping to see both again.
+    </p>
+    <button class="btn" onclick="next()">Next</button>
+  </div>
+
+  <!-- Screen 3 -->
+  <div class="screen hidden" id="screen-3">
+    <h2>What Makes You Special</h2>
+    <div class="cards">
+      <div class="card">
+        <strong>Your Eyes</strong>
+        <p>There’s warmth in them — the kind that makes a moment feel safe.</p>
+      </div>
+      <div class="card">
+        <strong>Your Smile</strong>
+        <p>Effortless. And it stays with me longer than I expect.</p>
+      </div>
+      <div class="card">
+        <strong>Since the Library</strong>
+        <p>Ever since that day, I’ve wanted to know you better.</p>
+      </div>
+    </div>
+    <button class="btn" onclick="next()">Next</button>
+  </div>
+
+  <!-- Screen 4 -->
+  <div class="screen hidden" id="screen-4">
+    <p>
+      I’ve thought about how to say this.<br><br>
+      A message felt too small.<br><br>
+      So I built something instead.<br><br>
+      Because some questions deserve intention.
+    </p>
+    <button class="btn" onclick="next()">Next</button>
+  </div>
+
+  <!-- Screen 5 -->
+  <div class="screen hidden" id="screen-5">
+    <h2>Matilda Wambui,</h2>
+    <h1>Will you be my Valentines?</h1>
+
+    <div class="choices">
+      <button class="btn" onclick="yes()">Yes ❤️</button>
+      <button class="btn no" id="noBtn">No</button>
+    </div>
+  </div>
+
+  <!-- Screen 6 -->
+  <div class="screen hidden" id="screen-6">
+    <h2>I was hoping you’d say that.</h2>
+    <p>
+      From a quiet library<br>
+      to something gentle and meaningful —<br><br>
+      I’m glad it’s you.
+    </p>
+    <footer>— with intention <br>Dennis Kagicha</footer>
+  </div>
+
+</div>
+
+<script>
+  let current = 0;
+  const totalScreens = 6;
+
+  function next() {
+    document.getElementById(`screen-${current}`).classList.add('hidden');
+    current++;
+    document.getElementById(`screen-${current}`).classList.remove('hidden');
+  }
+
+  function yes() {
+    document.getElementById(`screen-${current}`).classList.add('hidden');
+    current = 6;
+    document.getElementById('screen-6').classList.remove('hidden');
+  }
+
+  const noBtn = document.getElementById('noBtn');
+
+  function moveNoButton() {
+    const x = Math.random() * 160 - 80;
+    const y = Math.random() * 50 - 25;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    noBtn.style.opacity = 0.85;
+  }
+
+  if (noBtn) {
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('touchstart', moveNoButton);
+  }
+</script>
+
+</body>
+</html>
